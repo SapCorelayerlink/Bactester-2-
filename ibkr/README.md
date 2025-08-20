@@ -36,7 +36,7 @@ python ibkr/test_ibkr_integration.py
 ```
 
 ### 3. Setup IBKR Gateway
-Follow the simple instructions: `HOW_TO_RUN.txt`
+Follow the complete setup guide: `IBKR_SETUP_GUIDE.md`
 
 ## 🔧 Core Components
 

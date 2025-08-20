@@ -191,6 +191,7 @@ async def test_ibkr_basic():
         print("      python ibkr/test_ibkr_integration.py")
         print("\n📚 Documentation:")
         print("   - Quick Start Guide: ibkr/HOW_TO_RUN.txt")
+        print("   - Complete Setup Guide: ibkr/IBKR_SETUP_GUIDE.md")
         print("   - IBKR Manager: ibkr/ibkr_manager.py")
         
     except Exception as e:

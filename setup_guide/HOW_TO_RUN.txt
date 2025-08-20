@@ -1,0 +1,76 @@
+HOW TO RUN IBKR INTEGRATION - STEP BY STEP
+============================================
+
+STEP 1: BASIC TEST (No IBKR Gateway Required)
+---------------------------------------------
+Run this first to check if everything is set up correctly:
+
+python ibkr/test_ibkr_simple.py
+
+This will test:
+- Import of IBKR manager
+- Dependencies (ib_insync)
+- Basic functionality
+- No actual connection needed
+
+Expected output:
+✅ IBKR Manager imported successfully
+✅ IBKR Manager instance created successfully
+✅ ib_insync is installed
+
+STEP 2: INSTALL IBKR GATEWAY
+-----------------------------
+1. Go to: https://www.interactivebrokers.com/en/trading/ib-api.php
+2. Download "IBKR Gateway" for your operating system
+3. Install the downloaded file
+4. Launch IBKR Gateway application
+
+STEP 3: CONFIGURE IBKR GATEWAY
+------------------------------
+1. Login with your IBKR username and password
+2. Select "Paper Trading" mode
+3. Go to Edit → Global Configuration → API → Settings
+4. Enable "ActiveX and Socket Clients"
+5. Set Socket port to: 4002
+6. Click OK to save
+
+STEP 4: TEST FULL INTEGRATION
+-----------------------------
+Run this when you have IBKR Gateway running:
+
+python ibkr/test_ibkr_integration.py
+
+This will test:
+- Connection to IBKR Gateway
+- Account information
+- Market data
+- Order placement
+- All features end-to-end
+
+STEP 5: USE IN YOUR CODE
+------------------------
+from ibkr.ibkr_manager import IBKRManager
+
+ibkr = IBKRManager(
+    host="127.0.0.1",
+    port=4002,  # Paper trading port
+    client_id=1,
+    timeout=20
+)
+
+await ibkr.connect()
+account_info = await ibkr.get_account_info()
+
+STEP 6: PORTS
+-------------
+- 4002: Paper trading (safe for testing)
+- 4001: Live trading (use with caution)
+
+STEP 7: TROUBLESHOOTING
+-----------------------
+- Make sure IBKR Gateway is running
+- Check if port 4002 is open
+- Verify API connections are enabled
+- Check firewall settings
+
+For detailed setup instructions, see ibkr/IBKR_SETUP_GUIDE.md
