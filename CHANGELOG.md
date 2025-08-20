@@ -37,11 +37,11 @@
 ### 🔧 Improvements
 
 #### 📚 Documentation
-- **IBKR Setup Guide** (`ibkr/IBKR_SETUP_GUIDE.md`)
-  - Complete step-by-step setup instructions
-  - Configuration options and troubleshooting
-  - Security considerations and best practices
-  - Integration examples with strategies
+- **Quick Start Guide** (`ibkr/HOW_TO_RUN.txt`)
+  - Simple step-by-step instructions
+  - Basic setup and testing
+  - Troubleshooting common issues
+  - Easy-to-follow format
 
 #### 🐛 Bug Fixes
 - **API Syntax Error Fix** (`api/main.py`)
@@ -78,7 +78,8 @@ ibkr/
 ├── ibkr_manager.py                   # Complete IBKR integration
 ├── test_ibkr_integration.py          # Full integration test suite
 ├── test_ibkr_simple.py               # Basic functionality test
-└── IBKR_SETUP_GUIDE.md               # Comprehensive setup guide
+├── IBKR_SETUP_GUIDE.md               # Cleared setup guide
+└── HOW_TO_RUN.txt                    # Simple instructions
 
 test_scripts/
 ├── test_all_strategies_comprehensive.py

@@ -36,7 +36,7 @@ python ibkr/test_ibkr_integration.py
 ```
 
 ### 3. Setup IBKR Gateway
-Follow the complete setup guide: `IBKR_SETUP_GUIDE.md`
+Follow the simple instructions: `HOW_TO_RUN.txt`
 
 ## 🔧 Core Components
 
@@ -112,13 +112,12 @@ python ibkr/test_ibkr_integration.py
 
 ## 📚 Documentation
 
-### Setup Guide (`IBKR_SETUP_GUIDE.md`)
-Complete step-by-step instructions for:
-- Installing IBKR Gateway
-- Configuring API connections
-- Setting up paper trading
+### Quick Start Guide (`HOW_TO_RUN.txt`)
+Simple step-by-step instructions for:
+- Running basic tests
+- Setting up IBKR Gateway
+- Using the integration
 - Troubleshooting common issues
-- Security best practices
 
 ## 🔗 Integration with Strategies
 
@@ -169,12 +168,11 @@ for bar in await ibkr.get_historical_data('AAPL', '1 day', '2024-01-01', '2024-0
 
 ## 🎯 Next Steps
 
-1. **Read the Setup Guide** - `IBKR_SETUP_GUIDE.md`
-2. **Install IBKR Gateway** - Follow setup instructions
-3. **Run Basic Test** - `python ibkr/test_ibkr_simple.py`
-4. **Configure Paper Trading** - Set up virtual account
-5. **Test Integration** - `python ibkr/test_ibkr_integration.py`
-6. **Deploy with Strategies** - Use with real market data
+1. **Read the Quick Start Guide** - `HOW_TO_RUN.txt`
+2. **Run Basic Test** - `python ibkr/test_ibkr_simple.py`
+3. **Install IBKR Gateway** - Follow simple instructions
+4. **Test Integration** - `python ibkr/test_ibkr_integration.py`
+5. **Deploy with Strategies** - Use with real market data
 
 ---
 
