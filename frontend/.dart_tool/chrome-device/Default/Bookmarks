@@ -1,0 +1,138 @@
+{
+   "checksum": "44396f80dd162fa65c0a52bcb50e13a0",
+   "roots": {
+      "bookmark_bar": {
+         "children": [ {
+            "date_added": "13399994384701831",
+            "date_last_used": "0",
+            "guid": "7b49562f-d618-43e4-9d03-6ebcb05b71d8",
+            "id": "19",
+            "name": "Booking.com",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://www.booking.com/index.html?aid=1980379&label=edge2020",
+            "visit_count": 0
+         }, {
+            "date_added": "13399994384699934",
+            "date_last_used": "0",
+            "guid": "bb48ec74-c7cb-4ecb-821a-4e9b00cabd1c",
+            "id": "18",
+            "name": "Express VPN",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "http://js.redirect.hp.com/jumpstation?bd=expressvpn&c=*&locale=en_us&pf=*&s=*&tp=edge",
+            "visit_count": 0
+         }, {
+            "date_added": "13399994384698686",
+            "date_last_used": "0",
+            "guid": "7d243973-0f4b-4549-b432-bc2469aeb842",
+            "id": "17",
+            "name": "LastPass password manager",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "http://js.redirect.hp.com/jumpstation?bd=lastpass&c=*&locale=*&pf=*&s=*&tp=edge",
+            "visit_count": 0
+         }, {
+            "date_added": "13267986437651964",
+            "date_last_used": "0",
+            "guid": "1b21304f-9870-4176-a847-01707ed91351",
+            "id": "14",
+            "name": "Booking.com",
+            "show_icon": false,
+            "source": "import_fre",
+            "type": "url",
+            "url": "http://secure.rezserver.com/sdk/v1/LinkFwd?refid=9006&destination=booking&refclickid=webslice1819",
+            "visit_count": 0
+         }, {
+            "date_added": "13399828775098277",
+            "date_last_used": "0",
+            "guid": "3d013165-f697-42ed-b4b6-90d89958aac1",
+            "id": "8",
+            "name": "Booking.com",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://www.booking.com/index.html?aid=1980379&label=edge2020",
+            "visit_count": 0
+         }, {
+            "date_added": "13399828775097998",
+            "date_last_used": "0",
+            "guid": "944eac17-8f57-47e3-869b-9cefd04ebc58",
+            "id": "7",
+            "name": "Express VPN",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "http://js.redirect.hp.com/jumpstation?bd=expressvpn&c=*&locale=en_us&pf=*&s=*&tp=edge",
+            "visit_count": 0
+         }, {
+            "date_added": "13399828775097160",
+            "date_last_used": "0",
+            "guid": "c4a5ef03-272f-4cae-864c-4d1a60983ed0",
+            "id": "6",
+            "name": "LastPass password manager",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "http://js.redirect.hp.com/jumpstation?bd=lastpass&c=*&locale=*&pf=*&s=*&tp=edge",
+            "visit_count": 0
+         } ],
+         "date_added": "13399828774640688",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "0bc5d13f-2cba-5d74-951f-3f233fe6c908",
+         "id": "1",
+         "name": "Favorites bar",
+         "source": "unknown",
+         "type": "folder"
+      },
+      "other": {
+         "children": [ {
+            "children": [ {
+               "date_added": "13267986437636334",
+               "date_last_used": "0",
+               "guid": "4d2f4237-c6b8-4aa2-9586-da57182e3cca",
+               "id": "13",
+               "name": "Booking.com",
+               "show_icon": false,
+               "source": "import_fre",
+               "type": "url",
+               "url": "http://secure.rezserver.com/sdk/v1/LinkFwd?refid=9006&destination=booking&refclickid=iefav1819",
+               "visit_count": 0
+            } ],
+            "date_added": "13399828778743270",
+            "date_last_used": "0",
+            "date_modified": "0",
+            "guid": "bf3aed76-146c-4875-89f9-b25e386bc559",
+            "id": "12",
+            "name": "HP",
+            "source": "unknown",
+            "type": "folder"
+         } ],
+         "date_added": "13399828774640688",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "82b081ec-3dd3-529c-8475-ab6c344590dd",
+         "id": "2",
+         "name": "Other favorites",
+         "source": "unknown",
+         "type": "folder"
+      },
+      "synced": {
+         "children": [  ],
+         "date_added": "13399828774640688",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "4cf2e351-0e85-532b-bb37-df045d8f8d0f",
+         "id": "3",
+         "name": "Mobile favorites",
+         "source": "unknown",
+         "type": "folder"
+      }
+   },
+   "sync_metadata": "CjEKDgiIgQISCKYWLb2YAQAAEgAqGDd0NDBpSmF4Q0lja29pbFN3bk1YSnc9PUgDoAYEEqwBCA0SpwEKHEhjdmZpL2tFWlFEcXd3OGw5STd4dmhuVFBzVT0SJDRkMmY0MjM3LWM2YjgtNGFhMi05NTg2LWRhNTcxODJlM2NjYRgAIAAoADDf65+SizM43fOfkoszQN3zn5KLM0ocb2hSVmxtbElQVFNDR3pPV1NjTEpla3pDUGRFPVoeIhw4WGJqQmIvRmFhTEpMd3F0TmdXQm52MnI3M1k9ZQAAAADCPgJgAhKOAQgCEokBChxZY1NUb252RVNQd3FDczRMMmNyVmh2NjhMOTg9EiQ1NTRkMDdjOC1lNTEyLTU0Y2UtODRkYy1lM2JhOGY3YTQzZDUYACAAKAAw2LOfkoszON26n5KLM0Ddup+SizNKHG9QVmtod0JSYlY2NUtDV1IyK0lPTkhXb091OD1aAGUAAAAAwj4CYAASjgEIARKJAQoceXhKLzZmdmtlY3I3a3A1RVF6QjR0V0xwZGJFPRIkOWYyNjA4ZTItYmQyMi01MWI3LThlZGEtZDE0MWQ4MGQ2ZTRmGAAgACgAMNezn5KLMzjGup+SizNAxrqfkoszShxhUkNXTGdoRjliNUlucUtJRHZ1Si9qdlFrRmM9WgBlAAAAAMI+AmAAEo4BCAMSiQEKHG5qZ0R1ODhlQ3J2WHA4NnBEN2ZIR2NxRnA4OD0SJDY5MDYyMDY0LTJlZGQtNTZmZi05ZDYwLWI0MTFjN2Y2ODQxMhgAIAAoADDds5+SizM4iLufkoszQIi7n5KLM0oceXpOQjAxY241NEE3Y1JVMHVUKy9QZ21UdFVvPVoAZQAAAADCPgJgABKsAQgMEqcBChxTN1dLWWlYcXdjQVJHTTJIUVNpTWFXeDd2WDg9EiRiZjNhZWQ3Ni0xNDZjLTQ4NzUtODlmOS1iMjVlMzg2YmM1NTkYACAAKAAw3uufkoszOMTzn5KLM0DE85+SizNKHC92TWpHS05RMVdiVEhVTVl3akZPV2ozeEJhbz1aHiIcbDF6eE9RelJJM2JzbFI5V29zd2hlcjZGQXNnPWUAAAAAwj4CYAASrAEIDhKnAQocSXZqSWtha2lDQ0xBdEV2dm9BdU8zSzFGUEFJPRIkMWIyMTMwNGYtOTg3MC00MTc2LWE4NDctMDE3MDdlZDkxMzUxGAAgACgAMODrn5KLMzj185+SizNA9fOfkoszShxQTTNMNUpEdVBvU3pIZ3ZDZXgwVVRqVm9HODg9Wh4iHEVjWDJ5OHoweGR1a0pzck5wWVBPVjRCSFFhZz1lAAAAAMI+AmACMAA4AA==",
+   "version": 1
+}
