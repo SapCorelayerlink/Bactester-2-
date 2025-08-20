@@ -27,7 +27,7 @@ async def test_ibkr_integration():
     
     try:
         # Import the IBKR manager
-        from brokers.ibkr_manager import IBKRManager
+        from ibkr.ibkr_manager import IBKRManager
         
         # Create IBKR manager instance
         print("🔧 Creating IBKR manager...")

@@ -5,7 +5,7 @@
 ### ✨ New Features
 
 #### 🔌 IBKR Integration
-- **Complete IBKR Gateway Integration** (`brokers/ibkr_manager.py`)
+- **Complete IBKR Gateway Integration** (`ibkr/ibkr_manager.py`)
   - Full paper trading support with IBKR Gateway
   - Real-time market data streaming
   - Order placement and management
@@ -18,6 +18,7 @@
   - `test_all_strategies_comprehensive.py` - Tests all strategies with detailed reporting
   - `test_single_strategy.py` - Individual strategy testing with verbose output
   - `test_strategy_with_live_simulation.py` - Live data simulation testing
+- **IBKR Integration Testing** (`ibkr/`)
   - `test_ibkr_integration.py` - Full IBKR integration testing
   - `test_ibkr_simple.py` - Basic IBKR functionality testing
 
@@ -36,7 +37,7 @@
 ### 🔧 Improvements
 
 #### 📚 Documentation
-- **IBKR Setup Guide** (`docs/IBKR_SETUP_GUIDE.md`)
+- **IBKR Setup Guide** (`ibkr/IBKR_SETUP_GUIDE.md`)
   - Complete step-by-step setup instructions
   - Configuration options and troubleshooting
   - Security considerations and best practices
@@ -72,22 +73,21 @@
 ### 📁 New Files Added
 
 ```
-brokers/
-├── ibkr_manager.py                    # Complete IBKR integration
+ibkr/
+├── README.md                         # IBKR module documentation
+├── ibkr_manager.py                   # Complete IBKR integration
+├── test_ibkr_integration.py          # Full integration test suite
+├── test_ibkr_simple.py               # Basic functionality test
+└── IBKR_SETUP_GUIDE.md               # Comprehensive setup guide
 
 test_scripts/
 ├── test_all_strategies_comprehensive.py
 ├── test_single_strategy.py
 ├── test_strategy_with_live_simulation.py
-├── test_ibkr_integration.py
-├── test_ibkr_simple.py
 ├── strategy_test_summary.py
 ├── import_all_strategies.py
 ├── FINAL_TESTING_SUMMARY.md
 └── QUICK_REFERENCE.md
-
-docs/
-└── IBKR_SETUP_GUIDE.md               # Comprehensive setup guide
 ```
 
 ### 🚀 Ready for Production

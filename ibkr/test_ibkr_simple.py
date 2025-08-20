@@ -23,7 +23,7 @@ async def test_ibkr_basic():
         print("-" * 30)
         
         try:
-            from brokers.ibkr_manager import IBKRManager
+            from ibkr.ibkr_manager import IBKRManager
             print("✅ IBKR Manager imported successfully")
         except ImportError as e:
             print(f"❌ Import failed: {e}")
@@ -188,10 +188,10 @@ async def test_ibkr_basic():
         print("   2. Configure API connections (port 4002)")
         print("   3. Enable paper trading")
         print("   4. Run full integration test:")
-        print("      python test_scripts/test_ibkr_integration.py")
+        print("      python ibkr/test_ibkr_integration.py")
         print("\n📚 Documentation:")
-        print("   - IBKR Setup Guide: docs/IBKR_SETUP_GUIDE.md")
-        print("   - IBKR Manager: brokers/ibkr_manager.py")
+        print("   - IBKR Setup Guide: ibkr/IBKR_SETUP_GUIDE.md")
+        print("   - IBKR Manager: ibkr/ibkr_manager.py")
         
     except Exception as e:
         print(f"❌ Test failed: {e}")
