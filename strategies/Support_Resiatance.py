@@ -38,7 +38,7 @@ class SRTrend4H(StrategyBase):
         """Initialize the strategy by pre-loading historical data."""
         print(f"Initializing {self.name} Support Resistance strategy")
         print(f"Parameters: Length({self.length})")
-        print(f"Symbol: {self.symbol}, Timeframe: {self.timeframe} (4-hour bars)")
+        print(f"Symbol: {self.symbol}, Timeframe: {self.timeframe}")
         print(f"{self.name}: Initialization complete.")
 
     def calculate_indicators(self, df):

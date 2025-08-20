@@ -54,7 +54,7 @@ class RSIVWAPStrategy(StrategyBase):
         print(f"Oversold Long: {self.oversold_long}, {self.oversold2_long}")
         print(f"Overbought Short: {self.overbought_short}, {self.overbought2_short}")
         print(f"Stop Loss: {self.stop_loss_pct:.1%}, Take Profit: {self.take_profit_pct:.1%}")
-        print(f"Timeframe: {self.timeframe} (4-hour bars)")
+        print(f"Timeframe: {self.timeframe}")
         print(f"Symbol: {self.symbol}")
         print(f"Quantity: {self.quantity}")
         print(f"{self.name}: Initialization complete.")

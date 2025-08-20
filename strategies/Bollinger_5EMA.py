@@ -47,7 +47,7 @@ class BB5EMAStrategy(StrategyBase):
         print(f"Parameters: BB Length({self.bb_length}), BB Std({self.bb_std})")
         print(f"EMA Length: {self.ema_length}, Extra SL: {self.extra_sl}")
         print(f"RRR BB: {self.rrr_bb}, RRR Combined: {self.rrr_combined}")
-        print(f"Symbol: {self.symbol}, Timeframe: {self.timeframe} (4-hour bars)")
+        print(f"Symbol: {self.symbol}, Timeframe: {self.timeframe}")
         print(f"{self.name}: Initialization complete.")
 
     def calculate_indicators(self, df):
@@ -150,7 +150,7 @@ class BB5EMAStrategy(StrategyBase):
                         'symbol': self.symbol,
                         'qty': self.quantity,
                         'side': 'BUY',
-                        'order_type': 'MKT'
+                        'order_type': 'market'
                     }
                     await self.broker.place_order(order)
                     print(f"{current_time}: BB5EMA LONG ENTRY for {self.symbol} at {current_price:.2f} (Combined)")
@@ -174,7 +174,7 @@ class BB5EMAStrategy(StrategyBase):
                         'symbol': self.symbol,
                         'qty': self.quantity,
                         'side': 'BUY',
-                        'order_type': 'MKT'
+                        'order_type': 'market'
                     }
                     await self.broker.place_order(order)
                     print(f"{current_time}: BB5EMA LONG ENTRY for {self.symbol} at {current_price:.2f} (Pure BB)")
@@ -193,7 +193,7 @@ class BB5EMAStrategy(StrategyBase):
                         'symbol': self.symbol,
                         'qty': self.quantity,
                         'side': 'SELL',
-                        'order_type': 'MKT'
+                        'order_type': 'market'
                     }
                     await self.broker.place_order(order)
                     
@@ -232,7 +232,7 @@ class BB5EMAStrategy(StrategyBase):
                         'symbol': self.symbol,
                         'qty': self.quantity,
                         'side': 'SELL',
-                        'order_type': 'MKT'
+                        'order_type': 'market'
                     }
                     await self.broker.place_order(order)
                     

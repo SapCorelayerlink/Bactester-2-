@@ -335,19 +335,19 @@ async def get_smart_data(
             
             # Return data in Flutter spec format
             json_data = df.reset_index()
-        json_data.columns = [col.lower() if col != 'timestamp' else 'timestamp' for col in json_data.columns]
-        
-        return {
-            "symbol": symbol,
-            "timeframe": timeframe,
-            "data": json_data.to_dict(orient='records')
-        }
-    else:
-        return {
-            "symbol": symbol,
-            "timeframe": timeframe,
-            "data": []
-        }
+            json_data.columns = [col.lower() if col != 'timestamp' else 'timestamp' for col in json_data.columns]
+            
+            return {
+                "symbol": symbol,
+                "timeframe": timeframe,
+                "data": json_data.to_dict(orient='records')
+            }
+        else:
+            return {
+                "symbol": symbol,
+                "timeframe": timeframe,
+                "data": []
+            }
             
     except Exception as e:
         logging.error(f"Error fetching data for {symbol}: {e}")

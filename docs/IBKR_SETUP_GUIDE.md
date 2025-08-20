@@ -1,400 +1,313 @@
-# 🏦 Interactive Brokers (IBKR) Setup Guide
+# 🔌 IBKR Gateway Setup Guide
 
-**Complete step-by-step guide for non-technical users to set up IBKR Gateway for algorithmic trading**
+This guide will help you set up IBKR Gateway for paper trading integration with the Bactester platform.
 
 ## 📋 Prerequisites
 
-Before starting, make sure you have:
-- ✅ An Interactive Brokers account (you can open one at [interactivebrokers.com](https://www.interactivebrokers.com))
-- ✅ Windows, Mac, or Linux computer
-- ✅ Stable internet connection
-- ✅ Basic computer skills (installing software, following instructions)
+1. **Interactive Brokers Account**
+   - Paper trading account (recommended for testing)
+   - Live account (for production trading)
 
-## 🎯 What You'll Accomplish
+2. **IBKR Gateway Software**
+   - Download from IBKR website
+   - Compatible with Windows, macOS, and Linux
 
-By the end of this guide, you'll have:
-1. ✅ IBKR Gateway installed and configured
-2. ✅ API access enabled for algorithmic trading
-3. ✅ Paper trading account set up for safe testing
-4. ✅ Connection verified with the trading strategy
-
----
-
-## 📥 Step 1: Download IBKR Gateway
-
-### Why IB Gateway vs TWS?
-
-- **IB Gateway**: Lightweight, stable, perfect for automated trading
-- **TWS (Trader Workstation)**: Full trading platform with charts and analysis
-
-**Recommendation**: Use IB Gateway for running algorithms, TWS for manual trading.
-
-### Download Instructions
-
-1. **Go to IBKR Website**:
-   - Visit: [https://www.interactivebrokers.com/en/trading/ib-api.php](https://www.interactivebrokers.com/en/trading/ib-api.php)
-   - Look for the **"IB Gateway"** section
-
-2. **Choose Your Operating System**:
-   - **Windows**: Download `ibgateway-10.19-standalone-win64.exe` (or latest version)
-   - **Mac**: Download `ibgateway-10.19-standalone-macos-x64.dmg`
-   - **Linux**: Download `ibgateway-10.19-standalone-linux-x64.sh`
-
-3. **Download and Save**:
-   - Save the file to your Downloads folder
-   - File size is typically 200-300 MB
-
----
-
-## 🛠️ Step 2: Install IB Gateway
-
-### Windows Installation
-
-1. **Run the Installer**:
-   - Double-click the downloaded `.exe` file
-   - If Windows asks "Do you want to allow this app to make changes?", click **"Yes"**
-
-2. **Follow the Installation Wizard**:
-   - Click **"Next"** through the welcome screens
-   - Accept the license agreement
-   - Choose installation location (default is fine: `C:\Program Files\IB Gateway`)
-   - Click **"Install"**
-
-3. **Complete Installation**:
-   - Wait for installation to complete (2-3 minutes)
-   - Click **"Finish"**
-   - You should see an IB Gateway icon on your desktop
-
-### Mac Installation
-
-1. **Open the DMG File**:
-   - Double-click the downloaded `.dmg` file
-   - Drag the IB Gateway icon to the Applications folder
-
-2. **Security Settings**:
-   - If Mac says "IB Gateway can't be opened because it's from an unidentified developer"
-   - Go to **System Preferences** → **Security & Privacy**
-   - Click **"Open Anyway"** next to the IB Gateway message
-
-### Linux Installation
-
-1. **Make the File Executable**:
+3. **Python Dependencies**
    ```bash
-   chmod +x ibgateway-10.19-standalone-linux-x64.sh
+   pip install ib_insync
    ```
 
-2. **Run the Installer**:
+## 🚀 Step-by-Step Setup
+
+### Step 1: Download and Install IBKR Gateway
+
+1. **Download IBKR Gateway**
+   - Go to [IBKR Downloads](https://www.interactivebrokers.com/en/trading/ib-api.php)
+   - Download "IBKR Gateway" for your operating system
+   - Install the software
+
+2. **Launch IBKR Gateway**
+   - Start the IBKR Gateway application
+   - You'll see a login screen
+
+### Step 2: Configure IBKR Gateway
+
+1. **Login to Gateway**
+   - Use your IBKR credentials
+   - Select "Paper Trading" for testing
+   - Click "Login"
+
+2. **Enable API Connections**
+   - In Gateway, go to **Edit** → **Global Configuration**
+   - Navigate to **API** → **Settings**
+   - Enable **Enable ActiveX and Socket Clients**
+   - Set **Socket port** to **4002** (for paper trading)
+   - Set **Read-Only API** to **No**
+   - Click **OK**
+
+3. **Configure Paper Trading**
+   - Go to **Configure** → **Paper Trading**
+   - Set initial balance (e.g., $100,000)
+   - Enable **Enable Paper Trading**
+   - Click **OK**
+
+### Step 3: Test Connection
+
+1. **Run the Test Script**
    ```bash
-   ./ibgateway-10.19-standalone-linux-x64.sh
+   python test_scripts/test_ibkr_integration.py
    ```
 
-3. **Follow the Text-Based Installer**:
-   - Press Enter to accept defaults
-   - Type 'Y' to accept the license
+2. **Expected Output**
+   ```
+   🔌 TESTING IBKR INTEGRATION
+   ============================================================
+   📋 Prerequisites:
+      1. IBKR Gateway should be running
+      2. Paper trading account should be configured
+      3. Gateway should be listening on port 4002
+      4. API connections should be enabled
 
----
+   🔧 Creating IBKR manager...
+   ✅ IBKR manager created
 
-## 🔑 Step 3: First Login and Basic Setup
-
-### Launch IB Gateway
-
-1. **Start the Application**:
-   - **Windows**: Double-click the desktop icon or find in Start Menu
-   - **Mac**: Open from Applications folder
-   - **Linux**: Run from installation directory
-
-2. **Initial Screen**:
-   - You'll see the IB Gateway login window
-   - It should look like a simple login form
-
-### Login to Your Account
-
-1. **Enter Your Credentials**:
-   - **Username**: Your IBKR username
-   - **Password**: Your IBKR password
-
-2. **Choose Trading Mode**:
-   - **Paper Trading** (RECOMMENDED): Use virtual money, no risk
-   - **Live Trading**: Real money trading (only after you're comfortable)
-
-3. **Select Server**:
-   - **US**: For most US-based users
-   - **Hong Kong**: For Asian users
-   - **Europe**: For European users
-
-4. **Click "Login"**:
-   - First login may take 30-60 seconds
-   - You may see security prompts - click "Accept"
-
-### Understanding the Gateway Interface
-
-After login, you'll see a small window with:
-- **Connection status** (should show "Connected")
-- **Account information**
-- **Menu bar** with settings
-
-**Important**: Keep this window open while running trading strategies!
-
----
-
-## ⚙️ Step 4: Enable API Access (CRITICAL STEP)
-
-This is the most important step - without API access, the trading strategy cannot connect.
-
-### Open API Settings
-
-1. **In IB Gateway Window**:
-   - Click **"Configure"** in the menu bar
-   - Select **"Settings"** from the dropdown
-   - Choose **"API"** from the left sidebar
-   - Click **"Settings"** under the API section
-
-### Configure API Settings
-
-You'll see a window with several options. Configure each as follows:
-
-#### ✅ Enable ActiveX and Socket Clients
-- **Check the box** next to "Enable ActiveX and Socket Clients"
-- This allows external programs (like our strategy) to connect
-
-#### ✅ Socket Port
-- **Paper Trading**: Set to `4002`
-- **Live Trading**: Set to `4001`
-- This is the "address" our strategy will use to connect
-
-#### ✅ Master API Client ID
-- Set to `1000` (or any number above 100)
-- This prevents conflicts with manual trading
-
-#### ✅ Read-Only API
-- **Leave UNCHECKED** if you want to place trades
-- **Check** if you only want to test data connections (no trading)
-
-#### ✅ Trusted IPs
-- Click the **"+"** button
-- Add: `127.0.0.1`
-- This allows connections from your local computer
-
-### Apply Settings
-
-1. Click **"OK"** to save settings
-2. Click **"OK"** again to close the settings window
-3. **Restart IB Gateway** (important for settings to take effect):
-   - Close IB Gateway completely
-   - Restart it and log in again
-
----
-
-## 🧪 Step 5: Set Up Paper Trading (Highly Recommended)
-
-Paper trading lets you test strategies with virtual money - no financial risk!
-
-### Access Paper Trading
-
-1. **During Login**:
-   - Select **"Paper Trading"** instead of "Live Trading"
-   - Everything else remains the same
-
-2. **Paper Trading Features**:
-   - ✅ $1,000,000 virtual starting capital
-   - ✅ Real market data and prices
-   - ✅ Same interface as live trading
-   - ✅ No risk to your real money
-   - ✅ Perfect for testing strategies
-
-### Verify Paper Trading Setup
-
-1. **After Login**:
-   - Look for "Paper Trading" indicator in the Gateway window
-   - Account number should start with "DU" (Demo User)
-
-2. **Test Order (Optional)**:
-   - You can manually place a test order to verify everything works
-   - Buy 1 share of QQQ to confirm order routing
-
----
-
-## 🔌 Step 6: Test Your Connection
-
-Before running the full strategy, let's test the connection.
-
-### Quick Connection Test
-
-1. **Ensure IB Gateway is Running**:
-   - Window should show "Connected"
-   - API should be enabled (from Step 4)
-
-2. **Test with Python**:
-   ```python
-   from ib_insync import IB
-   
-   # Create connection
-   ib = IB()
-   
-   try:
-       # Connect (use 4001 for paper trading, 4002 for live)
-ib.connect('127.0.0.1', 4001, clientId=1)
-       print("✅ SUCCESS: Connected to IBKR Gateway!")
-       
-       # Get account info
-       accounts = ib.managedAccounts()
-       print(f"📊 Account(s): {accounts}")
-       
-       # Disconnect
-       ib.disconnect()
-       print("🔌 Disconnected cleanly")
-       
-   except Exception as e:
-       print(f"❌ ERROR: {e}")
-       print("🔍 Check that:")
-       print("   - IB Gateway is running and logged in")
-       print("   - API is enabled in Gateway settings")
-       print("   - Port 4001 is set for paper trading")
+   🔌 TEST 1: Basic Connection
+   ----------------------------------------
+   Connecting to IBKR Gateway...
+   ✅ Connected successfully in 1.23 seconds
    ```
 
-3. **Run the Test**:
-   - Save the code above as `test_connection.py`
-   - Run: `python test_connection.py`
-   - You should see the success message
+## 🔧 Configuration Options
 
----
+### Connection Settings
 
-## 🚨 Troubleshooting Common Issues
+```python
+from brokers.ibkr_manager import IBKRManager
 
-### Issue 1: "Connection Refused" Error
+# Default settings (paper trading)
+ibkr = IBKRManager(
+    host="127.0.0.1",      # Localhost
+    port=4002,             # Paper trading port
+    client_id=1,           # Unique client ID
+    timeout=20             # Connection timeout
+)
 
-**Symptoms**: 
-```
-[WinError 1225] The remote computer refused the network connection
-```
-
-**Solutions**:
-1. ✅ **Check IB Gateway is Running**: Look for the Gateway window
-2. ✅ **Verify Login**: Make sure you're logged into Gateway
-3. ✅ **Check Port Number**: 4001 for paper, 4002 for live
-4. ✅ **Restart Gateway**: Close completely and restart
-5. ✅ **Check Firewall**: Windows may be blocking the connection
-
-### Issue 2: "clientId Already in Use"
-
-**Symptoms**:
-```
-clientId 1 is already in use
+# Live trading settings
+ibkr_live = IBKRManager(
+    host="127.0.0.1",
+    port=4001,             # Live trading port
+    client_id=2,
+    timeout=20
+)
 ```
 
-**Solutions**:
-1. ✅ **Change Client ID**: Use a different number (2, 3, 4, etc.)
-2. ✅ **Close Other Connections**: Make sure no other programs are connected
-3. ✅ **Restart Gateway**: This clears all existing connections
+### Port Configuration
 
-### Issue 3: "API Not Enabled"
+| Trading Type | Port | Description |
+|--------------|------|-------------|
+| Paper Trading | 4002 | Safe for testing |
+| Live Trading | 4001 | Real money trading |
+| Paper Trading (Alt) | 4003 | Alternative paper port |
 
-**Symptoms**:
-```
-API not enabled or connection limit exceeded
-```
+## 📊 Testing Features
 
-**Solutions**:
-1. ✅ **Re-check API Settings**: Follow Step 4 again carefully
-2. ✅ **Verify "Enable ActiveX and Socket Clients" is checked**
-3. ✅ **Restart Gateway** after changing settings
-4. ✅ **Check Connection Limit**: Only a few API connections allowed simultaneously
-
-### Issue 4: "No Market Data"
-
-**Symptoms**: Connection works but no price data
-
-**Solutions**:
-1. ✅ **Check Market Hours**: US stock market is open 9:30 AM - 4:00 PM ET
-2. ✅ **Verify Market Data Subscriptions**: Some symbols require paid data
-3. ✅ **Try QQQ First**: It's included in most basic subscriptions
-4. ✅ **Check Symbol Format**: Use "QQQ" not "NASDAQ:QQQ"
-
-### Issue 5: "Permission Denied for Trading"
-
-**Symptoms**: Can connect but can't place orders
-
-**Solutions**:
-1. ✅ **Uncheck "Read-Only API"** in Gateway settings
-2. ✅ **Use Paper Trading** for testing (safer)
-3. ✅ **Check Account Permissions**: Some restrictions may apply to new accounts
-4. ✅ **Verify Sufficient Buying Power** in account
-
----
-
-## ✅ Final Verification Checklist
-
-Before running the trading strategy, verify:
-
-- [ ] **IB Gateway is installed and runs without errors**
-- [ ] **You can log in successfully (paper trading recommended)**
-- [ ] **API is enabled with correct settings**:
-  - [ ] "Enable ActiveX and Socket Clients" is checked
-  - [ ] Port 4001 (paper) or 4002 (live) is set
-  - [ ] "127.0.0.1" is in Trusted IPs
-- [ ] **Connection test passes** (see Step 6)
-- [ ] **You understand paper vs live trading**
-- [ ] **Gateway window stays open during strategy execution**
-
----
-
-## 🎓 Understanding Your Setup
-
-### What You've Accomplished
-
-1. **Installed IBKR Gateway**: Your connection to Interactive Brokers
-2. **Enabled API Access**: Allows algorithmic trading programs to connect
-3. **Set Up Paper Trading**: Safe testing environment with virtual money
-4. **Verified Connection**: Confirmed everything works correctly
-
-### How It All Works Together
-
-```
-[Your Trading Strategy] → [IBKR API] → [IB Gateway] → [IBKR Servers] → [Stock Market]
+### 1. Connection Test
+```python
+# Test basic connection
+connected = await ibkr.connect()
+print(f"Connected: {connected}")
 ```
 
-1. **Trading Strategy**: Python code that makes buy/sell decisions
-2. **IBKR API**: Communication layer (ib-insync library)
-3. **IB Gateway**: Your local connection to Interactive Brokers
-4. **IBKR Servers**: Interactive Brokers' trading infrastructure
-5. **Stock Market**: Where actual trades are executed
+### 2. Account Information
+```python
+# Get account details
+account_info = await ibkr.get_account_info()
+print(f"Cash Balance: ${account_info['cash_balance']:,.2f}")
+print(f"Buying Power: ${account_info['buying_power']:,.2f}")
+```
 
-### Security and Safety
+### 3. Market Data
+```python
+# Get historical data
+df = await ibkr.get_historical_data(
+    symbol="AAPL",
+    timeframe="1 day",
+    start_date="2024-01-01",
+    end_date="2024-01-31"
+)
+```
 
-- 🔒 **API access is local only**: Only your computer can connect
-- 🛡️ **Paper trading has no risk**: Virtual money only
-- 🚦 **You control the connection**: Close Gateway to stop all trading
-- 📊 **All trades are logged**: Full audit trail available
+### 4. Order Placement
+```python
+# Place a limit order
+order_result = await ibkr.place_order({
+    'symbol': 'AAPL',
+    'qty': 10,
+    'side': 'BUY',
+    'order_type': 'LMT',
+    'limit_price': 150.00
+})
+```
 
----
+### 5. Position Management
+```python
+# Get current positions
+positions = await ibkr.get_positions()
+for pos in positions:
+    print(f"{pos['symbol']}: {pos['position']} shares")
+```
 
-## 🚀 Next Steps
+## 🛠️ Troubleshooting
 
-Now that IBKR Gateway is set up:
+### Common Issues
 
-1. **Return to the main README.md** for strategy configuration
-2. **Run your first backtest** to see historical performance
-3. **Test with live data** using paper trading
-4. **Monitor results** and adjust parameters as needed
+1. **Connection Failed**
+   ```
+   ❌ Failed to connect
+   ```
+   **Solutions:**
+   - Ensure IBKR Gateway is running
+   - Check if port 4002 is open
+   - Verify API connections are enabled
+   - Check firewall settings
 
-**Remember**: Always test thoroughly with paper trading before considering live trading!
+2. **API Not Enabled**
+   ```
+   Error: API connections not enabled
+   ```
+   **Solution:**
+   - Go to Gateway → Edit → Global Configuration → API → Settings
+   - Enable "Enable ActiveX and Socket Clients"
 
----
+3. **Wrong Port**
+   ```
+   Error: Connection refused
+   ```
+   **Solution:**
+   - Verify you're using port 4002 for paper trading
+   - Check Gateway configuration
 
-## 📞 Additional Resources
+4. **Authentication Failed**
+   ```
+   Error: Authentication failed
+   ```
+   **Solutions:**
+   - Verify IBKR credentials
+   - Check if account is active
+   - Ensure paper trading is enabled
 
-### IBKR Official Documentation
-- **API Documentation**: [interactivebrokers.github.io/tws-api](https://interactivebrokers.github.io/tws-api/)
-- **Gateway User Guide**: Available in your IBKR client portal
-- **Market Data Subscriptions**: [www.interactivebrokers.com/en/trading/marketData.php](https://www.interactivebrokers.com/en/trading/marketData.php)
+### Debug Mode
 
-### Helpful IBKR Support
-- **Phone Support**: Available in your local region
-- **Live Chat**: Available in IBKR client portal
-- **Ticket System**: Submit detailed questions through client portal
+Enable debug logging:
+```python
+import logging
+logging.basicConfig(level=logging.DEBUG)
 
----
+# Then run your tests
+await ibkr.connect()
+```
 
-**Congratulations! 🎉 You now have IBKR Gateway set up and ready for algorithmic trading!**
+## 🔒 Security Considerations
 
-*Remember: Start with paper trading, understand the system, and never risk more than you can afford to lose.*
+1. **Paper Trading First**
+   - Always test with paper trading before live trading
+   - Paper trading uses port 4002
+   - No real money is at risk
+
+2. **API Security**
+   - Keep your IBKR credentials secure
+   - Don't share API access
+   - Use read-only mode when possible
+
+3. **Network Security**
+   - Run Gateway on localhost (127.0.0.1)
+   - Don't expose API ports to the internet
+   - Use firewall to restrict access
+
+## 📈 Integration with Strategies
+
+### Using IBKR with Strategies
+
+```python
+from brokers.ibkr_manager import ibkr_manager
+from strategies.Supertrend import IntradaySupertrendMA
+
+# Create strategy with IBKR broker
+strategy = IntradaySupertrendMA(
+    name="IBKR_Supertrend",
+    broker=ibkr_manager,
+    params={
+        'symbol': 'AAPL',
+        'quantity': 100,
+        'supertrend_length': 10,
+        'supertrend_multiplier': 3.0
+    }
+)
+
+# Run strategy
+await strategy.run()
+```
+
+### Real-time Data Streaming
+
+```python
+def on_market_data(data):
+    print(f"{data['symbol']}: ${data['price']:.2f}")
+
+# Start streaming
+await ibkr.stream_market_data('AAPL', on_market_data, 'trades')
+```
+
+## 🎯 Best Practices
+
+1. **Start with Paper Trading**
+   - Test all functionality with paper trading first
+   - Verify order placement and execution
+   - Test error handling
+
+2. **Monitor Connection**
+   - Check connection status regularly
+   - Implement reconnection logic
+   - Log all trading activities
+
+3. **Risk Management**
+   - Set position limits
+   - Use stop-loss orders
+   - Monitor account balance
+
+4. **Testing**
+   - Run comprehensive tests before live trading
+   - Test during market hours for real data
+   - Verify all order types work correctly
+
+## 📞 Support
+
+If you encounter issues:
+
+1. **Check IBKR Documentation**
+   - [IBKR API Documentation](https://interactivebrokers.github.io/tws-api/)
+   - [Gateway User Guide](https://www.interactivebrokers.com/en/trading/ib-api.php)
+
+2. **Verify Setup**
+   - Run the test script: `python test_scripts/test_ibkr_integration.py`
+   - Check Gateway logs for errors
+   - Verify network connectivity
+
+3. **Common Solutions**
+   - Restart IBKR Gateway
+   - Check firewall settings
+   - Verify account permissions
+
+## ✅ Success Checklist
+
+- [ ] IBKR Gateway installed and running
+- [ ] Paper trading account configured
+- [ ] API connections enabled (port 4002)
+- [ ] Test script runs successfully
+- [ ] Can retrieve account information
+- [ ] Can get market data
+- [ ] Can place and cancel orders
+- [ ] Connection is stable
+- [ ] Error handling works correctly
+
+Once all items are checked, your IBKR integration is ready for use! 🎉
